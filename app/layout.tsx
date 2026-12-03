@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import MobileStickyBar from "@/components/MobileStickyBar";
+import Navbar from "@/components/common/Navbar";
+import Footer from "@/components/common/Footer";
+import MobileStickyBar from "@/components/common/MobileStickyBar";
 import { COMPANY_INFO } from "@/data/siteData";
 import "./globals.css";
 
@@ -27,7 +27,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(COMPANY_INFO.siteUrl),
   title: {
-    default: "ELA Moving Boston | Trusted Local & Long-Distance Movers in Greater Boston, MA",
+    default:
+      "ELA Moving Boston | Trusted Local & Long-Distance Movers in Greater Boston, MA",
     template: "%s | ELA Moving Boston",
   },
   description:
@@ -91,8 +92,16 @@ export default function RootLayout({
       className={`${jakarta.variable} ${inter.variable} overflow-x-hidden`}
     >
       <body className="min-h-screen flex flex-col bg-white text-[#10243E] antialiased overflow-x-hidden">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#F46B35] focus:px-4 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+        >
+          Skip to main content
+        </a>
         <Navbar />
-        <main className="flex-1 w-full overflow-x-clip">{children}</main>
+        <main id="main-content" className="flex-1 w-full overflow-x-clip">
+          {children}
+        </main>
         <Footer />
         <MobileStickyBar />
       </body>

@@ -70,3 +70,18 @@ h6 {
 .chamfer-both-top {
   clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%, 0 24px);
 }
+
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #ff8200;
+  color: #ffffff;
+}

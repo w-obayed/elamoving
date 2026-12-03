@@ -1,3 +1,21 @@
+import type { Metadata } from "next";
+
+export type HeadingTag = "h1" | "h2" | "h3" | "h4";
+
+/**
+ * Core sales & SEO purpose categories used to classify and organize
+ * sections across the homepage, service pages, and location pages.
+ */
+export type SalesSectionPurpose =
+  | "hero"
+  | "trust-and-credibility"
+  | "services"
+  | "why-choose-us"
+  | "customer-reviews"
+  | "conversion"
+  | "service-areas"
+  | "faqs";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -23,11 +41,51 @@ export interface WhyChooseItem {
   icon: "home" | "users" | "shield" | "cube" | "clock";
 }
 
+export interface WhyChooseFeaturedCard {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  offsetClass?: string;
+}
+
+export interface OverviewStatItem {
+  id: string;
+  target: number;
+  decimals?: number;
+  suffix?: string;
+  label: string;
+  variant: "navy-left" | "orange-center" | "navy-right";
+  icon: "star" | "badge" | "pin";
+}
+
+export interface ProcessStepItem {
+  step: string;
+  title: string;
+  body: string;
+  image: string;
+  alt: string;
+}
+
+export interface CTAHighlightItem {
+  title: string;
+  text: string;
+}
+
 export interface TrustBadge {
   id: string;
   title: string;
   subtitle: string;
   variant: "bbb" | "google" | "toprated" | "licensed" | "professional";
+}
+
+export interface TrustCredentialItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  iconVariant: "bbb" | "star" | "shield" | "verified";
 }
 
 export interface CustomerReview {
@@ -46,6 +104,18 @@ export interface RealEstatePartner {
   displayStyle: "kw" | "coldwell" | "century21" | "remax" | "compass" | "sothebys";
 }
 
+export interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface InternalLinkCardItem {
+  label: string;
+  href: string;
+  description?: string;
+}
+
 export const COMPANY_INFO = {
   name: "ELA Moving",
   legalName: "ELA Moving Boston",
@@ -58,6 +128,7 @@ export const COMPANY_INFO = {
   serviceAreaHeadline: "Serving Greater Boston, MA & Surrounding Areas",
   address: "Greater Boston, MA 02116",
   hours: "Mon – Sun: 7:00 AM – 8:00 PM",
+  hoursDateTime: "Mo-Su 07:00-20:00",
   usdot: "USDOT #3948120",
   mcNumber: "MC #1482910",
   siteUrl: "https://elamoving.com",
@@ -66,6 +137,13 @@ export const COMPANY_INFO = {
     instagram: "https://www.instagram.com/elamovingboston",
   },
   youtubeVideoId: "dQw4w9WgXcQ",
+} as const;
+
+export const DEFAULT_OG_IMAGE = {
+  url: "/images/hero-boston-truck.jpg",
+  width: 1200,
+  height: 630,
+  alt: "ELA Moving Boston branded box truck parked on a Greater Boston residential street",
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
@@ -91,7 +169,7 @@ export const NAV_ITEMS: NavItem[] = [
       },
       {
         label: "Long-Distance Moving",
-        href: "/contact",
+        href: "/contact?service=Long-Distance+Moving",
         description: "Dedicated interstate moves with guaranteed timelines",
       },
     ],
@@ -139,6 +217,45 @@ export const ESTIMATE_SERVICE_OPTIONS = [
   "Long-Distance Moving",
 ] as const;
 
+export const MOVE_SIZE_OPTIONS = [
+  "Studio / 1 Bedroom",
+  "2 Bedroom Apartment",
+  "3+ Bedroom Home",
+  "Commercial Office",
+  "Packing Services",
+  "Storage Services",
+  "Piano & Specialty Item",
+  "Long-Distance Move",
+] as const;
+
+export const OVERVIEW_STATS: OverviewStatItem[] = [
+  {
+    id: "google-rating",
+    target: 5.0,
+    decimals: 1,
+    suffix: "★",
+    label: "Google Customer Rating",
+    variant: "navy-left",
+    icon: "star",
+  },
+  {
+    id: "verified-reviews",
+    target: 100,
+    suffix: "+",
+    label: "Verified Customer Reviews",
+    variant: "orange-center",
+    icon: "badge",
+  },
+  {
+    id: "cities-served",
+    target: 19,
+    suffix: "+",
+    label: "Greater Boston Cities Served",
+    variant: "navy-right",
+    icon: "pin",
+  },
+];
+
 export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
   {
     id: "locally-owned",
@@ -180,6 +297,41 @@ export const WHY_CHOOSE_ITEMS: WhyChooseItem[] = [
       "Punctual crews, transparent pricing, and organized scheduling so your residential or commercial move stays right on track.",
     icon: "clock",
   },
+];
+
+export const WHY_CHOOSE_FEATURED_CARDS: WhyChooseFeaturedCard[] = [
+  {
+    id: WHY_CHOOSE_ITEMS[0].id,
+    number: WHY_CHOOSE_ITEMS[0].number,
+    title: WHY_CHOOSE_ITEMS[0].title,
+    description: WHY_CHOOSE_ITEMS[0].description,
+    image: "/images/hero-boston-truck.jpg",
+    imageAlt: "ELA Moving locally owned Greater Boston moving truck",
+    offsetClass: "lg:mt-0",
+  },
+  {
+    id: WHY_CHOOSE_ITEMS[2].id,
+    number: WHY_CHOOSE_ITEMS[2].number,
+    title: WHY_CHOOSE_ITEMS[2].title,
+    description: WHY_CHOOSE_ITEMS[2].description,
+    image: "/images/photo_6077715127613462548_w.jpg",
+    imageAlt: "ELA Moving branded heavy-duty packing tape for safe handling",
+    offsetClass: "lg:mt-8",
+  },
+  {
+    id: WHY_CHOOSE_ITEMS[3].id,
+    number: WHY_CHOOSE_ITEMS[3].number,
+    title: WHY_CHOOSE_ITEMS[3].title,
+    description: WHY_CHOOSE_ITEMS[3].description,
+    image: "/images/service-commercial.jpg",
+    imageAlt: "Organized commercial office moving boxes packed by ELA Moving",
+    offsetClass: "lg:mt-16",
+  },
+];
+
+export const WHY_CHOOSE_SECONDARY_ITEMS: WhyChooseItem[] = [
+  WHY_CHOOSE_ITEMS[1],
+  WHY_CHOOSE_ITEMS[4],
 ];
 
 export const MOVING_SERVICES: MovingService[] = [
@@ -245,12 +397,57 @@ export const MOVING_SERVICES: MovingService[] = [
   },
 ];
 
+export const ABOUT_BULLET_POINTS: string[] = [
+  "Careful handling for homes, apartments, condos & offices",
+  "Experienced Greater Boston crews who know local streets",
+  "Transparent scheduling and attentive service start to finish",
+];
+
+export const COMMITMENT_STEPS: ProcessStepItem[] = [
+  {
+    step: "STEP 01",
+    title: "Care in Every Move",
+    body: "We treat your home, office, and personal belongings with the same respect we give our own—protecting floors, doorways, and furniture.",
+    image: "/images/photo_6077715127613462547_w.jpg",
+    alt: "ELA Moving branded protective tape supplies",
+  },
+  {
+    step: "STEP 02",
+    title: "Honest Communication",
+    body: "Clear estimates, straightforward scheduling, and responsive local dispatch so you always know what to expect before moving day.",
+    image: "/images/service-commercial.jpg",
+    alt: "Organized office boxes ready for Greater Boston relocation",
+  },
+  {
+    step: "STEP 03",
+    title: "Service You Can Count On",
+    body: "Dependable arrival windows, trained crews, and fair pricing built to make your local or long-distance relocation stress-free.",
+    image: "/images/photo_6077715127613462541_w.jpg",
+    alt: "ELA Moving Boston branded truck ready for delivery",
+  },
+];
+
 export const FAST_EFFICIENT_BULLETS = [
   "Homes, Apartments & Condos",
   "Offices & Commercial Spaces",
   "Pianos, Antiques & Specialty Items",
   "Short- & Long-Distance Moves",
 ] as const;
+
+export const EXECUTION_HIGHLIGHTS: CTAHighlightItem[] = [
+  {
+    title: "Homes, Apartments & Condos",
+    text: "Protective wrapping, floor runners, and careful room-by-room placement.",
+  },
+  {
+    title: "Offices & Commercial Spaces",
+    text: "Organized business relocations planned to minimize operational downtime.",
+  },
+  {
+    title: "Pianos, Antiques & Specialty Items",
+    text: "Dedicated padding, skid boards, and trained handling for delicate pieces.",
+  },
+];
 
 export const TRUST_BADGES: TrustBadge[] = [
   {
@@ -282,6 +479,33 @@ export const TRUST_BADGES: TrustBadge[] = [
     title: "PROFESSIONAL",
     subtitle: "MOVERS",
     variant: "professional",
+  },
+];
+
+export const VERIFIED_CREDENTIALS: TrustCredentialItem[] = [
+  {
+    id: "bbb",
+    title: "BBB A+ Rated",
+    subtitle: "Accredited Business",
+    iconVariant: "bbb",
+  },
+  {
+    id: "google",
+    title: "5.0 Google Reviews",
+    subtitle: "100+ Verified Ratings",
+    iconVariant: "star",
+  },
+  {
+    id: "licensed",
+    title: "Licensed & Insured",
+    subtitle: COMPANY_INFO.usdot,
+    iconVariant: "shield",
+  },
+  {
+    id: "professional",
+    title: "Professional Movers",
+    subtitle: "Uniformed Local Crews",
+    iconVariant: "verified",
   },
 ];
 
@@ -366,5 +590,86 @@ export const FOOTER_QUICK_LINKS = [
   { label: "Service Areas", href: "/#service-areas" },
   { label: "Reviews", href: "/#reviews" },
   { label: "Contact Us", href: "/contact" },
-  { label: "Get a Free Estimate", href: "/#contact-section" },
+  { label: "Get a Free Estimate", href: "/contact" },
 ] as const;
+
+export function buildBreadcrumbJsonLd(
+  items: { name: string; path: string }[]
+): Record<string, unknown> {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item:
+        item.path === "/"
+          ? COMPANY_INFO.siteUrl
+          : `${COMPANY_INFO.siteUrl}${item.path}`,
+    })),
+  };
+}
+
+export function buildOrganizationEntityRef(): Record<string, unknown> {
+  return {
+    "@type": ["MovingCompany", "LocalBusiness"],
+    "@id": `${COMPANY_INFO.siteUrl}/#organization`,
+    name: COMPANY_INFO.name,
+    legalName: COMPANY_INFO.legalName,
+    url: COMPANY_INFO.siteUrl,
+    telephone: COMPANY_INFO.phoneRaw,
+    email: COMPANY_INFO.email,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Boston",
+      addressRegion: "MA",
+      postalCode: "02116",
+      addressCountry: "US",
+    },
+  };
+}
+
+export function buildPageMetadata({
+  title,
+  description,
+  canonicalPath,
+  ogTitle,
+  ogDescription,
+  twitterDescription,
+}: {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterDescription?: string;
+}): Metadata {
+  const fullUrl =
+    canonicalPath === "/"
+      ? COMPANY_INFO.siteUrl
+      : `${COMPANY_INFO.siteUrl}${canonicalPath}`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      url: fullUrl,
+      siteName: COMPANY_INFO.legalName,
+      title: ogTitle ?? title,
+      description: ogDescription ?? description,
+      images: [DEFAULT_OG_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle ?? title,
+      description: twitterDescription ?? ogDescription ?? description,
+      images: [DEFAULT_OG_IMAGE.url],
+    },
+  };
+}
+

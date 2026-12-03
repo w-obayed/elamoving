@@ -1,3 +1,4 @@
+
 {
   "name": "ela-moving-boston",
   "version": "1.0.0",
@@ -13,6 +14,7 @@
     "@heroicons/react": "^2.2.0",
     "@hookform/resolvers": "^4.1.3",
     "framer-motion": "^12.4.7",
+    "lucide-react": "^1.87.0",
     "next": "^15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -29,3 +31,4 @@
     "typescript": "^5.7.3"
   }
 }
+
