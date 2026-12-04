@@ -56,19 +56,37 @@ h6 {
 
 /* Transportation-inspired chamfered corner accents */
 .chamfer-tr {
-  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, calc(100% - 50px) 0, 100% 50px, 100% 100%, 0 100%);
 }
 
 .chamfer-tl {
-  clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
+  clip-path: polygon(50px 0, 100% 0, 100% 100%, 0 100%, 0 50px);
 }
 
 .chamfer-br {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 50px), calc(100% - 50px) 100%, 0 100%);
 }
 
 .chamfer-both-top {
-  clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%, 0 24px);
+  clip-path: polygon(50px 0, calc(100% - 50px) 0, 100% 50px, 100% 100%, 0 100%, 0 50px);
+}
+
+.chamfer-both-right {
+  clip-path: polygon(0 0,
+      calc(100% - 50px) 0,
+      100% 50px,
+      100% calc(100% - 50px),
+      calc(100% - 50px) 100%,
+      0 100%);
+}
+
+.chamfer-both-left {
+  clip-path: polygon(0 0,
+      calc(100% - 50px) 0,
+      100% 50px,
+      100% calc(100% - 50px),
+      calc(100% - 50px) 100%,
+      0 100%);
 }
 
 

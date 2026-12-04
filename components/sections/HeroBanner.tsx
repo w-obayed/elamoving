@@ -133,7 +133,7 @@ export default function HeroBanner({
 
         {/* CONTENT CONTAINER */}
         <Container className="relative z-10 py-12">
-          <div className="w-full md:w-[52%]">
+          <div className="w-full md:w-[55%]">
             {/* SUBHEADING */}
             {eyebrow && (
               <p className="mb-5 flex items-center gap-3">
@@ -251,7 +251,10 @@ export default function HeroBanner({
                 );
 
                 return (
-                  <li key={`${feature.title}-${feature.subtitle}`} className={borderClasses}>
+                  <li
+                    key={`${feature.title}-${feature.subtitle}`}
+                    className={borderClasses}
+                  >
                     {feature.href ? (
                       <Link
                         href={feature.href}

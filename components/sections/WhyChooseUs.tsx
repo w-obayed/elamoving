@@ -76,27 +76,36 @@ export default function WhyChooseUs({
                 hoverLift
                 className={card.offsetClass ?? ""}
               >
-                <article className="group overflow-hidden rounded-2xl bg-white border border-[#E5E7EB] shadow-sm hover:shadow-xl transition-all duration-300">
-                  <figure className="relative aspect-[16/10] w-full overflow-hidden chamfer-tr bg-[#10243E]">
-                    <Image
-                      src={card.image}
-                      alt={card.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 440px"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="absolute left-4 top-4 rounded-full bg-[#F46B35] px-3 py-1 text-xs font-extrabold text-white shadow"
-                    >
-                      {card.number}
-                    </span>
-                  </figure>
-                  <div className="p-6 sm:p-7">
-                    <h3 className="text-xl font-extrabold text-[#10243E]">
+                <article
+                  tabIndex={0}
+                  className="group relative overflow-hidden rounded-2xl bg-white shadow-sm hover:border-[#10243E] hover:shadow-xl focus-within:border-[#10243E] focus-within:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F46B35] transition-all duration-300"
+                >
+                  {/* Animated Left-to-Right Top-Left Orange Gradient into Dark Navy Layer */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 z-0 origin-left scale-x-0 bg-[linear-gradient(135deg,#F46B35_0%,#E05A24_5%,#10243E_20%,#10243E_100%)] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-within:scale-x-100 motion-reduce:transition-none"
+                  />
+
+                  <div className="relative z-10 p-6 sm:p-7">
+                    <h3 className="text-xl font-extrabold text-[#10243E] transition-colors duration-300 group-hover:text-white group-focus-within:text-white">
                       {card.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#64748B]">
+                    <figure className="relative z-10 aspect-[16/10] w-full overflow-hidden chamfer-tr rounded-2xl">
+                      <Image
+                        src={card.image}
+                        alt={card.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 440px"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105 group-focus-within:scale-105"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-4 top-4 rounded-full bg-[#F46B35] px-3 py-1 text-xs font-extrabold text-white shadow"
+                      >
+                        {card.number}
+                      </span>
+                    </figure>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#64748B] transition-colors duration-300 group-hover:text-slate-200 group-focus-within:text-slate-200">
                       {card.description}
                     </p>
                   </div>

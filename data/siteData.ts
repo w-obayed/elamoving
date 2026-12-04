@@ -403,6 +403,101 @@ export const ABOUT_BULLET_POINTS: string[] = [
   "Transparent scheduling and attentive service start to finish",
 ];
 
+export interface AboutShowcaseSlide {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  highlightedTitle?: string;
+  description: string;
+  bulletPoints: string[];
+  ctaLabel?: string;
+  ctaHref?: string;
+  backgroundImageSrc: string;
+  foregroundImage: {
+    src: string;
+    alt: string;
+    title?: string;
+  };
+  credentialBadge?: {
+    title: string;
+    subtitle: string;
+  };
+}
+
+export const ABOUT_SHOWCASE_SLIDES: AboutShowcaseSlide[] = [
+  {
+    id: "local-moving-experts",
+    eyebrow: "About ELA Moving",
+    title: "We Are Your Local",
+    highlightedTitle: "Moving Experts",
+    description:
+      "ELA Moving is a professional moving company serving Boston, MA and the surrounding communities. Whether you're moving a home, apartment, office, or specialty item, our experienced team delivers a smooth, efficient, and stress-free experience from start to finish.",
+    bulletPoints: ABOUT_BULLET_POINTS,
+    ctaLabel: "Learn More About Us",
+    ctaHref: "/contact",
+    backgroundImageSrc: "/images/hero-boston-truck.jpg",
+    foregroundImage: {
+      src: "/images/photo_6077715127613462543_w.jpg",
+      alt: "ELA Moving Boston branded moving truck serving Greater Boston communities",
+      title: "ELA Moving Fleet",
+    },
+    credentialBadge: {
+      title: "Licensed & Insured",
+      subtitle: `${COMPANY_INFO.usdot} • ${COMPANY_INFO.mcNumber}`,
+    },
+  },
+  {
+    id: "packing-and-storage-care",
+    eyebrow: "Packing, Storage & Care",
+    title: "Complete Protection",
+    highlightedTitle: "For Every Room",
+    description:
+      "From commercial-grade packing supplies and quilted furniture blankets to clean, climate-controlled storage solutions, our uniformed team safeguards your floors, doorways, and belongings throughout transit.",
+    bulletPoints: [
+      "Full and partial packing with commercial-grade boxes and custom tape",
+      "Quilted furniture pads, shrink wrap, and protective floor runners",
+      "Clean, monitored short- and long-term climate-controlled storage",
+    ],
+    ctaLabel: "Explore Packing Services",
+    ctaHref: "/packing",
+    backgroundImageSrc: "/images/ELA Moving Truck on Suburban Street.png",
+    foregroundImage: {
+      src: "/images/photo_6077715127613462548_w.jpg",
+      alt: "ELA Moving branded heavy-duty packing tape roll used for secure Boston moving and packing services",
+      title: "ELA Moving Commercial-Grade Packing Supplies",
+    },
+    credentialBadge: {
+      title: "5.0★ Google Rating",
+      subtitle: "100+ Verified Customer Reviews",
+    },
+  },
+  {
+    id: "greater-boston-and-interstate",
+    eyebrow: "Greater Boston & Interstate",
+    title: "Dependable Service",
+    highlightedTitle: "Across 19+ Cities",
+    description:
+      "Rooted in Greater Boston with deep knowledge of local streets, walk-ups, and commercial buildings, ELA Moving coordinates residential, office, and interstate relocations seven days a week.",
+    bulletPoints: [
+      "Serving Boston, Cambridge, Brookline, Newton, Somerville & 19+ towns",
+      "Low-downtime office and commercial business relocations",
+      "Punctual crews and clear communication seven days a week (7 AM – 8 PM)",
+    ],
+    ctaLabel: "Get a Free Estimate",
+    ctaHref: "/contact/get-a-free-estimate",
+    backgroundImageSrc: "/images/service-commercial.jpg",
+    foregroundImage: {
+      src: "/images/photo_6077715127613462541_w.jpg",
+      alt: "ELA Moving Boston residential and commercial box truck ready for delivery",
+      title: "ELA Moving Greater Boston & Interstate Fleet",
+    },
+    credentialBadge: {
+      title: "BBB A+ Rated",
+      subtitle: "Serving Greater Boston, MA",
+    },
+  },
+];
+
 export const COMMITMENT_STEPS: ProcessStepItem[] = [
   {
     step: "STEP 01",

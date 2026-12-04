@@ -46,6 +46,7 @@ export {
 export {
   default as AboutShowcase,
   type AboutShowcaseProps,
+  type AboutShowcaseSlide,
 } from "./AboutShowcase";
 export {
   default as VideoShowcaseSection,

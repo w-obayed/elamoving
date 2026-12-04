@@ -61,11 +61,11 @@ function StatIcon({
 function getStatCardClasses(variant: OverviewStatItem["variant"]): string {
   switch (variant) {
     case "navy-left":
-      return "chamfer-tl bg-[#10243E]";
+      return "chamfer-tr bg-[#10243E]";
     case "orange-center":
       return "chamfer-both-top bg-[#F46B35]";
     case "navy-right":
-      return "chamfer-tr bg-[#10243E]";
+      return "chamfer-tl bg-[#10243E]";
   }
 }
 
@@ -76,13 +76,13 @@ export default function OverviewStats({
   highlightedTitle = "Across Greater Boston",
   description = "Whether you're relocating a home, apartment, corporate office, or specialty piano, our uniformed local crews deliver on-time, damage-free results from start to finish.",
   leftImage = {
-    src: "/images/photo_6077715127613462543_w.jpg",
+    src: "/images/ELA Moving Jersey Showcase.png",
     alt: "ELA Moving Boston commercial box truck serving Greater Boston",
     title: "ELA Moving Greater Boston Fleet",
-    fit: "cover",
+    fit: "contain",
   },
   rightImage = {
-    src: "/images/photo_6077715127613462549_w.jpg",
+    src: "/images/ELA Moving Truck at Sunsets.png",
     alt: "ELA Moving uniformed residential and commercial moving crew jersey",
     title: "ELA Moving Uniformed Crew",
     fit: "contain",
@@ -96,19 +96,17 @@ export default function OverviewStats({
     >
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
-          {/* Left Mirrored Chamfered Photo */}
+          {/* Left Photo */}
           <SlideInReveal direction="left" className="lg:col-span-3">
-            <figure className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl chamfer-tr bg-[#10243E] shadow-md border border-[#E5E7EB]">
+            <figure className="relative aspect-[4/3] w-full overflow-hidden">
               <Image
                 src={leftImage.src}
                 alt={leftImage.alt}
                 title={leftImage.title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 340px"
+                sizes="(max-width: 1024px) 100vw, 380px"
                 className={
-                  leftImage.fit === "contain"
-                    ? "object-contain p-2 bg-white transition-transform duration-500 hover:scale-105"
-                    : "object-cover transition-transform duration-500 hover:scale-105"
+                  leftImage.fit === "cover" ? "object-cover" : "object-contain"
                 }
               />
             </figure>
@@ -131,19 +129,17 @@ export default function OverviewStats({
             </p>
           </FadeUpReveal>
 
-          {/* Right Mirrored Chamfered Photo */}
+          {/* Right Photo */}
           <SlideInReveal direction="right" className="lg:col-span-3">
-            <figure className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl chamfer-tl bg-[#F5F7FA] shadow-md border border-[#E5E7EB]">
+            <figure className="relative aspect-[4/3] w-full overflow-hidden">
               <Image
                 src={rightImage.src}
                 alt={rightImage.alt}
                 title={rightImage.title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 340px"
+                sizes="(max-width: 1024px) 100vw, 380px"
                 className={
-                  rightImage.fit === "contain"
-                    ? "object-contain p-2 bg-white transition-transform duration-500 hover:scale-105"
-                    : "object-cover transition-transform duration-500 hover:scale-105"
+                  rightImage.fit === "cover" ? "object-cover" : "object-contain"
                 }
               />
             </figure>
@@ -160,12 +156,12 @@ export default function OverviewStats({
               <StaggerItem key={stat.id}>
                 <div
                   className={`${getStatCardClasses(
-                    stat.variant
-                  )} rounded-2xl p-7 text-white flex items-center justify-between gap-4 shadow-md`}
+                    stat.variant,
+                  )} rounded-2xl p-9 text-white flex items-center justify-between gap-4 shadow-md`}
                 >
                   <div className="flex flex-col-reverse">
                     <dt
-                      className={`mt-1 text-xs font-bold uppercase tracking-[0.16em] ${
+                      className={`mt-1 text-xl font-bold uppercase ${
                         stat.variant === "orange-center"
                           ? "text-white/90"
                           : "text-slate-300"
