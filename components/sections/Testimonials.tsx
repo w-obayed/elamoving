@@ -13,6 +13,7 @@ export interface TestimonialsProps {
   eyebrow?: string;
   title?: string;
   highlightedTitle?: string;
+  description?: string;
   ratingScore?: string;
   ratingSummary?: string;
   backgroundVariant?: "white" | "light";
@@ -25,6 +26,7 @@ export default function Testimonials({
   eyebrow,
   title,
   highlightedTitle,
+  description,
   ratingScore,
   ratingSummary,
   backgroundVariant = "white",
@@ -49,6 +51,7 @@ export default function Testimonials({
           eyebrow={eyebrow}
           title={title}
           highlightedTitle={highlightedTitle}
+          description={description}
           ratingScore={ratingScore}
           ratingSummary={ratingSummary}
         />

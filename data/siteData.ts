@@ -96,6 +96,8 @@ export interface CustomerReview {
   rating: number;
   quote: string;
   service: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface RealEstatePartner {
